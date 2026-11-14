@@ -264,7 +264,7 @@ export default function Home() {
               4th year Computer Engineering student at the University of British Columbia.
             </p>
             <div data-reveal style={{ ["--reveal-delay" as string]: "600ms" }}>
-              <LineLink href="/resume.pdf">Resume</LineLink>
+              <LineLink href="/Resume_Warot_Tharanamai.pdf">Resume</LineLink>
             </div>
           </div>
           <div className="hero-portrait" data-reveal="image" style={{ ["--reveal-delay" as string]: "300ms" }}>
