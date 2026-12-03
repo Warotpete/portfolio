@@ -314,17 +314,21 @@ export default function Home() {
                       {job.points.map((p, i) => <li key={i}>{p}</li>)}
                     </ul>
                   )}
-                  {job.roles?.map((r) => (
-                    <div key={r.title} className="job-subrole">
-                      <p className="job-subrole-head">
-                        <span>{r.title}</span>
-                        <span>{r.dates}</span>
-                      </p>
-                      <ul>
-                        {r.points.map((p, i) => <li key={i}>{p}</li>)}
-                      </ul>
+                  {job.roles && (
+                    <div>
+                      {job.roles.map((r) => (
+                        <div key={r.title} className="job-subrole">
+                          <p className="job-subrole-head">
+                            <span>{r.title}</span>
+                            <span>{r.dates}</span>
+                          </p>
+                          <ul>
+                            {r.points.map((p, i) => <li key={i}>{p}</li>)}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  )}
                 </div>
               </li>
             ))}

@@ -447,10 +447,8 @@ section[id] {
   opacity: 1;
 }
 
-.job-details ul,
-.job-subrole {
-  padding-bottom: 2rem;
-}
+/* space under the open details (the bullet list, or the club's roles) */
+.job-details > * { padding-bottom: 2rem; }
 
 @media (min-width: 768px) {
   .job-details { padding-left: 13rem; }
@@ -479,8 +477,9 @@ section[id] {
 
 .job-details strong { color: var(--white); font-weight: 600; }
 
-/* the club card holds two roles; wrap them so they open together */
-.job-details:has(.job-subrole) > .job-subrole:first-of-type { padding-bottom: 1.5rem; }
+/* the club card holds two roles, wrapped in one block so they open and close
+   together (.job-details collapses a single row) */
+.job-subrole:not(:last-child) { padding-bottom: 2rem; }
 
 .job-subrole-head {
   display: flex;
