@@ -13,6 +13,14 @@ export default function Carousel({ children, label }: { children: React.ReactNod
     if (!el) return;
     setAtStart(el.scrollLeft <= 4);
     setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+    // Fade any card not fully inside the row (between the side paddings)
+    const peek = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const from = el.scrollLeft + peek - 4;
+    const to = el.scrollLeft + el.clientWidth - peek + 4;
+    for (const card of Array.from(el.children) as HTMLElement[]) {
+      const inView = card.offsetLeft >= from && card.offsetLeft + card.offsetWidth <= to;
+      card.classList.toggle("is-peek", !inView);
+    }
   }, []);
 
   useEffect(() => {

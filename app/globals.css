@@ -713,12 +713,13 @@ section[id] {
 }
 
 /* Projects carousel (components/carousel.tsx): one row, three cards at a
-   time on desktop, scrolled with the arrows, swipe or trackpad */
-/* Phones: one row of cards with both arrows under it, right-aligned.
-   Wider screens: the arrows sit either side of the row, centred on the
-   card images (a card image is 4:5, so its middle is 62.5% of the card
-   width down). */
+   time on desktop, scrolled with the arrows, swipe or trackpad.
+   The row is padded by --peek on each side, so a sliver of the previous and
+   next card shows there, faded (.is-peek). */
+/* Phones: no side padding (the next card already peeks in on the right) and
+   both arrows under the row, right-aligned. */
 .carousel {
+  position: relative;
   min-width: 0;
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -727,37 +728,47 @@ section[id] {
     ". prev next";
   gap: 2rem 0.75rem;
   container-type: inline-size;
+  --peek: 0px;
 }
 
 .carousel-track { grid-area: track; }
 .carousel-prev  { grid-area: prev; }
 .carousel-next  { grid-area: next; }
 
+/* Wider screens: the arrows sit over the faded slivers at each side,
+   centred on the card images (a card image is 4:5, so its middle is 62.5%
+   of the card width down) */
 @media (min-width: 640px) {
   .carousel {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "prev track next";
-    gap: 0 1rem;
-    align-items: start;
+    display: block;
+    --peek: 4.5rem;
   }
 
-  /* row width is the carousel minus two 3rem arrows and two 1rem gaps */
-  .carousel-arrow {
-    margin-top: calc((100cqw - 8rem - 1.5rem) / 2 * 0.625 - 1.5rem);
+  .carousel > .carousel-arrow {
+    position: absolute;
+    z-index: 1;
+    width: var(--peek);
+    top: calc((100cqw - 2 * var(--peek) - 1.5rem) / 2 * 0.625 - 1.5rem);
   }
+
+  .carousel-prev { left: 0; }
+  .carousel-next { right: 0; }
 }
 
 @media (min-width: 1024px) {
   .carousel-arrow {
-    margin-top: calc((100cqw - 8rem - 3rem) / 3 * 0.625 - 1.5rem);
+    top: calc((100cqw - 2 * var(--peek) - 3rem) / 3 * 0.625 - 1.5rem);
   }
 }
 
 .carousel-track {
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 82%;
   gap: 1.5rem;
+  padding-inline: var(--peek);
+  scroll-padding-inline: var(--peek);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -773,6 +784,10 @@ section[id] {
   scroll-snap-align: start;
   min-width: 0;
 }
+
+/* a card only partly in view is faded */
+.carousel-track > * > * { transition: opacity 400ms ease; }
+.carousel-track > .is-peek > * { opacity: 0.3; }
 
 @media (min-width: 640px) {
   .carousel-track { grid-auto-columns: calc((100% - 1.5rem) / 2); }
